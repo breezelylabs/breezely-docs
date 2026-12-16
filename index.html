@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breezely User Guide — Bulk AI Product &amp; Variant Creator</title>
+  <meta name="description" content="Complete Shopify merchant handbook for Breezely: 5-minute quick start, field-by-field examples, title formulas, pricing &amp; HS codes, category presets, and FAQs." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --accent: #0f766e;
+      --accent-hover: #0d5e58;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --border: #e2e8f0;
+      --good-bg: #f0fdf4;
+      --good-border: #bbf7d0;
+      --good-text: #166534;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --bad-bg: #fef2f2;
+      --bad-border: #fecaca;
+      --bad-text: #991b1b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+    .topbar-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .topbar-links a:hover { color: var(--accent); }
+    .mobile-menu-btn {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      position: sticky;
+      top: 74px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-box {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.875rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .search-box:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+    .nav-group-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--subtle);
+      margin: 14px 8px 6px;
+    }
+    .nav-link {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 2px;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .content { min-width: 0; }
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+      border: 1px solid var(--accent-border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 760px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn:hover:not(.btn-primary) { border-color: var(--accent); color: var(--accent); }
+
+    section.doc-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 78px;
+    }
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.45rem;
+      line-height: 1.3;
+    }
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+    p, li { color: var(--muted); }
+    ul, ol { padding-left: 20px; margin: 8px 0 14px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #0f172a;
+    }
+
+    /* Step Cards */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .step-card strong { display: block; margin-bottom: 4px; color: var(--text); }
+    .step-card span { font-size: 0.88rem; color: var(--muted); }
+
+    /* Screenshots */
+    figure.shot {
+      margin: 18px 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    figure.shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      cursor: zoom-in;
+    }
+    figure.shot figcaption {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--subtle);
+      text-align: center;
+    }
+
+    /* Callouts & Good vs Weak Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .callout {
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .callout-good { background: var(--good-bg); border-color: var(--good-border); }
+    .callout-good .callout-title { color: var(--good-text); }
+    .callout-bad { background: var(--bad-bg); border-color: var(--bad-border); }
+    .callout-bad .callout-title { color: var(--bad-text); }
+    .callout-tip { background: var(--warn-bg); border-color: var(--warn-border); }
+    .callout-tip .callout-title { color: var(--warn-text); }
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+    /* Copyable Snippet Box */
+    .copy-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .copy-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 3px;
+    }
+    .copy-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .copy-btn.copied {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    td { color: var(--muted); }
+
+    /* Industry Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .playbook-panel { display: none; }
+    .playbook-panel.active { display: block; }
+
+    /* FAQ Accordion */
+    details.faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: var(--bg);
+    }
+    details.faq-item summary {
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.15rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin: 10px 0 0; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      background: #fff;
+    }
+
+    footer.site-footer {
+      text-align: center;
+      color: var(--subtle);
+      font-size: 0.875rem;
+      padding-top: 16px;
+    }
+    footer.site-footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; padding-top: 18px; }
+      .mobile-menu-btn { display: inline-block; }
+      .topbar-links { display: none; }
+      .sidebar {
+        display: none;
+        position: static;
+        max-height: none;
+        margin-bottom: 16px;
+      }
+      .sidebar.open { display: block; }
+      section.doc-section { padding: 20px 18px; }
+      h1 { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">B</span>
+        <span>Breezely Merchant Guide</span>
+      </a>
+      <nav class="topbar-links">
+        <a href="#quick-start">Quick Start</a>
+        <a href="#step-1-photos">Field Guide</a>
+        <a href="#playbooks">Industry Examples</a>
+        <a href="#plans-quota">Plans &amp; Quotas</a>
+        <a href="https://breezelylabs.github.io/breezely-legal/">Legal &amp; Support</a>
+      </nav>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">Menu ☰</button>
+    </div>
+  </header>
+
+  <div id="top" class="layout">
+    <aside class="sidebar" id="sidebarNav">
+      <input
+        type="search"
+        id="docSearch"
+        class="search-box"
+        placeholder="Filter guide topics..."
+        aria-label="Filter guide topics"
+      />
+      <div class="nav-group-label">Getting Started</div>
+      <a class="nav-link" href="#quick-start">5-Minute Quick Start</a>
+      <a class="nav-link" href="#choosing-flow">Review vs. 1-Click Import</a>
+
+      <div class="nav-group-label">Setup Screen (Step by Step)</div>
+      <a class="nav-link" href="#step-1-photos">1. Product Photos (Bulk)</a>
+      <a class="nav-link" href="#step-2-category">2. Category Preset &amp; Tags</a>
+      <a class="nav-link" href="#step-3-formula">3. Title Formula</a>
+      <a class="nav-link" href="#step-4-variants">4. Variants, Pricing &amp; Tariff</a>
+      <a class="nav-link" href="#step-5-ai">5. AI Copywriting &amp; Publishing</a>
+      <a class="nav-link" href="#step-6-workflows">6. Launching Your Batch</a>
+
+      <div class="nav-group-label">Store Setup &amp; Tracking</div>
+      <a class="nav-link" href="#settings">Settings &amp; Category Presets</a>
+      <a class="nav-link" href="#history">Import History, Retry &amp; Delete</a>
+      <a class="nav-link" href="#plans-quota">Plans &amp; Monthly Quota</a>
+
+      <div class="nav-group-label">Templates &amp; Answers</div>
+      <a class="nav-link" href="#playbooks">Industry Copy-Paste Playbooks</a>
+      <a class="nav-link" href="#faq">Troubleshooting FAQ</a>
+    </aside>
+
+    <main class="content">
+      <div class="hero">
+        <span class="pill">Official Shopify Merchant Handbook</span>
+        <h1>Turn Product Photos Into Ready-to-Sell Shopify Listings in Minutes</h1>
+        <p>
+          Welcome to <strong>Breezely — Bulk AI Product &amp; Variant Creator</strong>. This guide explains every screen, setting, and input field with real copy-and-paste examples so you can launch clean, consistent Shopify products in bulk without manual copywriting or repetitive pricing entry.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#quick-start">Start in 5 Minutes →</a>
+          <a class="btn" href="#playbooks">Copy Industry Templates</a>
+          <a class="btn" href="#faq">Troubleshooting FAQ</a>
+        </div>
+      </div>
+
+      <!-- QUICK START -->
+      <section id="quick-start" class="doc-section">
+        <div class="section-eyebrow">Getting Started</div>
+        <h2>Create Your First Batch in 5 Minutes</h2>
+        <p>Follow these four steps the first time you open Breezely inside your Shopify Admin:</p>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <strong>Drop In Product Photos</strong>
+            <span>Add 1 to 50 photos at once (JPG, PNG, WEBP, GIF, AVIF, or iPhone HEIC).</span>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <strong>Set Defaults Once</strong>
+            <span>Pick a saved Category Preset — or set a Title Formula, pricing, variants, tags, and tone for the whole batch.</span>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <strong>Preview or 1-Click Run</strong>
+            <span>Use <em>Review &amp; Customize</em> to fine-tune items and attach extra photo angles, or click <em>Instant Bulk Import</em> for hands-free creation.</span>
+          </div>
+          <div class="step-card">
+            <span class="step-num">4</span>
+            <strong>Review in Import History</strong>
+            <span>Watch live progress, jump straight to each created product in Shopify Admin, or retry any failed item.</span>
+          </div>
+        </div>
+
+        <figure class="shot">
+          <img src="./assets/setup-top.png" alt="Breezely Setup Screen: Product Photos, Category Preset, Tags, and Title Formula" />
+          <figcaption>Sections 1–3 on the Setup screen: upload up to 50 photos, pick a Category Preset + Tags, and preview your live Title Formula. (Click any image to zoom.)</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 1 -->
+      <section id="step-1-photos" class="doc-section">
+        <div class="section-eyebrow">Setup Screen · Section 1</div>
+        <h2>1. Product Photos (Bulk)</h2>
+        <p>Upload the photos you want Breezely to turn into Shopify products. Each photo starts as one product unless you group extra angles together during <em>Review &amp; Customize</em>.</p>
+
+        <table>
+          <thead>
+            <tr><th>Rule / Setting</th><th>Limit / Value</th><th>What It Means for You</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Supported File Formats</strong></td>
+              <td><code>JPG</code>, <code>PNG</code>, <code>WEBP</code>, <code>GIF</code>, <code>AVIF</code>, <code>HEIC / HEIF</code></td>
+              <td>iPhone <code>.heic</code> photos are converted automatically in your browser before uploading.</td>
+            </tr>
+            <tr>
+              <td><strong>Photos per Batch</strong></td>
+              <td>Up to <strong>50 photos</strong></td>
+              <td>Need to add 200 items? Run batches of 50 (up to 2 batches can process simultaneously).</td>
+            </tr>
+            <tr>
+              <td><strong>File Size Limit</strong></td>
+              <td>Up to <strong>15 MB per photo</strong></td>
+              <td>Full-resolution store photography works smoothly without resizing first.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="grid-2">
+          <div class="callout callout-good">
+            <div class="callout-title">✓ Tips for Accurate AI Titles &amp; Copy</div>
+            <ul>
+              <li>Upload clean, well-lit product photos where color, texture, and shape are clearly visible.</li>
+              <li>Upload <strong>one main photo per product</strong> on the setup screen; if you have back views, fabric close-ups, or size charts, attach them inside <em>Review &amp; Customize</em>.</li>
+            </ul>
+          </div>
+          <div class="callout callout-bad">
+            <div class="callout-title">✕ Avoid These Photo Mistakes</div>
+            <ul>
+              <li>Don't upload 4 different angles of the same item and click <em>Instant Bulk Import</em> — Instant mode creates 1 product per photo.</li>
+              <li>Avoid uploading non-image files renamed to <code>.jpg</code>; Breezely verifies real image files before creating products.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section id="step-2-category" class="doc-section">
+        <div class="section-eyebrow">Setup Screen · Section 2</div>
+        <h2>2. Category Preset &amp; Shopify Product Tags</h2>
+        <p>Category Presets let you save your pricing, variant options, tags, HS code, Title Formula, Brand Tone, and Category AI Pitch for each product type you sell often.</p>
+
+        <figure class="shot">
+          <img src="./assets/setup-top.png" alt="Category Preset, Shopify Product Tags, and Title Formula inside Breezely" />
+          <figcaption>Select a saved Category Preset (or click <strong>+ New Category</strong>), add batch tags, and customize your Title Formula with Live Sample feedback.</figcaption>
+        </figure>
+
+        <h3>How Category Presets Work</h3>
+        <ul>
+          <li>Picking a category immediately fills Sections <strong>2, 3, 4, and 5</strong> with your saved defaults for that product line.</li>
+          <li>You can still edit any field on the Setup screen for the current batch without changing the saved template.</li>
+          <li>Click <strong>+ New Category</strong> anytime to save a new preset — or even <strong>Pre-fill from an Existing Shopify Product</strong> in one click.</li>
+        </ul>
+
+        <h3>Shopify Product Tags (Up to 25 Tags Total)</h3>
+        <ul>
+          <li><strong>Custom Batch Tags (up to 15):</strong> Every product in this batch automatically receives all the tags you enter here (for automated Shopify Collections, seasonal promos, or internal tracking).</li>
+          <li><strong>Automatic AI Tags (up to 10, optional):</strong> If enabled in <em>Settings</em>, Breezely adds up to 10 relevant descriptive tags per item for a combined ceiling of 25 tags.</li>
+          <li><strong>Length cap:</strong> Up to 100 characters per individual tag.</li>
+        </ul>
+
+        <div class="copy-card">
+          <div>
+            <div class="copy-label">Example Tags · Apparel Launch</div>
+            <div class="copy-text">summer-2026, new-arrivals, womens-tops, linen-edit</div>
+          </div>
+          <button type="button" class="copy-btn" data-copy="summer-2026, new-arrivals, womens-tops, linen-edit">Copy</button>
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section id="step-3-formula" class="doc-section">
+        <div class="section-eyebrow">Setup Screen · Section 3</div>
+        <h2>3. Title Formula</h2>
+        <p>Keep every title in your catalog structured consistently using dynamic <code>{Tokens}</code> — or leave this field blank to let Breezely write natural, descriptive titles automatically. The <strong>Live Sample</strong> box below the input updates immediately as you type.</p>
+
+        <ul>
+          <li><strong>Length limit:</strong> Up to <strong>100 characters</strong> for the formula template (final Shopify titles can be up to 255 characters).</li>
+          <li><strong>Dynamic tokens:</strong> Wrap any visual trait in curly braces — common tokens like <code>{Color}</code>, <code>{Print}</code>, <code>{Pattern}</code>, <code>{Fabric}</code>, <code>{Style}</code>, or custom ones like <code>{Neckline}</code>, <code>{Sleeve Type}</code>, <code>{Finish}</code>, or <code>{Gemstone}</code>.</li>
+          <li><strong>Smart fallback:</strong> If a token isn't visible in a particular photo, Breezely omits messy trailing separators rather than printing broken dashes or raw <code>{Token}</code> brackets.</li>
+        </ul>
+
+        <div class="grid-2">
+          <div class="callout callout-good">
+            <div class="callout-title">✓ Strong Title Formulas</div>
+            <ul>
+              <li><code>{Style} {Color} {Product}</code> → <em>Athletic Red Knit Sneakers</em></li>
+              <li><code>Signature Collection - {Color} {Material} {Product}</code></li>
+              <li><code>{Product} in {Color} ({Fabric})</code></li>
+            </ul>
+          </div>
+          <div class="callout callout-bad">
+            <div class="callout-title">✕ Overloaded Formulas to Avoid</div>
+            <ul>
+              <li><code>{Brand} {Season} {Year} {Color} {Pattern} {Fabric} {Style} {Occasion} {Product}</code> — too many tokens create repetitive, hard-to-read titles.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copy-card">
+          <div>
+            <div class="copy-label">Popular All-Purpose Formula</div>
+            <div class="copy-text">{Style} {Color} {Product} - {Material}</div>
+          </div>
+          <button type="button" class="copy-btn" data-copy="{Style} {Color} {Product} - {Material}">Copy</button>
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section id="step-4-variants" class="doc-section">
+        <div class="section-eyebrow">Setup Screen · Section 4</div>
+        <h2>4. Variants, Pricing &amp; Tariff (HS / HSN Code)</h2>
+        <p>Configure single-variant pricing or select multiple variants (like sizes, weights, or pack counts) to apply across your batch.</p>
+
+        <figure class="shot">
+          <img src="./assets/setup-bottom.png" alt="Sections 4 to 6: Variants, Pricing, HS Code, AI Copywriting Tone, Brand Rules, and Workflows" />
+          <figcaption>Sections 4–6: Set option names, variants, selling/compare-at prices, unit cost, optional HS codes, copywriting tone, Batch AI Pitch, and your preferred launch flow.</figcaption>
+        </figure>
+
+        <table>
+          <thead>
+            <tr><th>Field</th><th>How to Use It</th><th>Helpful Example</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Shopify Option Name</strong></td>
+              <td>The dropdown label customers see on your product page when multiple variants exist (default: <code>Option</code>).</td>
+              <td><code>Size</code>, <code>Ring Size</code>, <code>Volume</code>, <code>Pack</code>, or <code>Weight</code></td>
+            </tr>
+            <tr>
+              <td><strong>HS / HSN Code (Optional)</strong></td>
+              <td>Tariff code synced to Shopify inventory items for international customs &amp; GST/duty calculation (max 20 chars).</td>
+              <td><code>6404.11</code> (sneakers), <code>6109.10</code> (cotton tees), <code>7113.19</code> (jewelry)</td>
+            </tr>
+            <tr>
+              <td><strong>Variants (Up to 100/product)</strong></td>
+              <td>Pick presets from your <strong>Variant Library</strong> (<em>e.g. S, M, L, XL</em>) or type ad-hoc values (<em>e.g. 50ml, 100ml</em>). Leave unselected for a single-variant product.</td>
+              <td>Multi-variant: check <code>S</code>, <code>M</code>, <code>L</code>, <code>XL</code> and click <em>Apply 1st row to all</em> to copy prices quickly.</td>
+            </tr>
+            <tr>
+              <td><strong>Selling Price</strong></td>
+              <td>Your live retail price in Shopify. Leave blank if you prefer setting final prices later in Shopify (creates at <code>$0.00</code>).</td>
+              <td><code>49.99</code></td>
+            </tr>
+            <tr>
+              <td><strong>Compare-at Price (Optional)</strong></td>
+              <td>Original price shown crossed out on your storefront to highlight a discount. Leave blank for regular non-sale pricing.</td>
+              <td><code>69.99</code> (must be higher than Selling Price to show a sale badge)</td>
+            </tr>
+            <tr>
+              <td><strong>Cost per Item</strong></td>
+              <td>Your wholesale/unit cost saved privately on Shopify's inventory item so Shopify Profit Reports calculate margins automatically.</td>
+              <td><code>18.50</code></td>
+            </tr>
+            <tr>
+              <td><strong>Stock (Inventory)</strong></td>
+              <td>Starting tracked stock quantity assigned in Shopify on creation.</td>
+              <td><code>25</code> (or <code>0</code> if managing fulfillment counts later)</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section id="step-5-ai" class="doc-section">
+        <div class="section-eyebrow">Setup Screen · Section 5</div>
+        <h2>5. AI Copywriting &amp; Publishing</h2>
+        <p>Control the writing style of every product description, decide whether products start hidden as Drafts or live Active items, and give Breezely specific selling instructions (shown right below your variants table above).</p>
+
+        <h3>Choosing a Description Tone</h3>
+        <table>
+          <thead>
+            <tr><th>Tone</th><th>Best For</th><th>Sample Style</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Casual &amp; Friendly</strong></td><td>Everyday apparel, sneakers, lifestyle gifts</td><td><em>"Breezy, lightweight, and easy to pair with anything in your weekend rotation..."</em></td></tr>
+            <tr><td><strong>Luxury &amp; Elegant</strong></td><td>Fine jewelry, silk sarees, formalwear, watches</td><td><em>"Refined craftsmanship meets timeless drape in a piece designed for effortless sophistication..."</em></td></tr>
+            <tr><td><strong>Minimalist &amp; Modern</strong></td><td>Home decor, ceramics, clean tech accessories</td><td><em>"Matte ceramic silhouette with balanced proportions for quiet, clutter-free spaces..."</em></td></tr>
+            <tr><td><strong>Editorial &amp; Artistic</strong></td><td>Wall prints, posters, handmade studio crafts</td><td><em>"Rich tonal brushwork and gallery-grade texture crafted to anchor modern interiors..."</em></td></tr>
+            <tr><td><strong>Clinical &amp; Clean</strong></td><td>Skincare, serums, supplements, haircare</td><td><em>"Targeted daily formula crafted for clarity, hydration, and gentle everyday balance..."</em></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Initial Status: Draft vs. Active</h3>
+        <ul>
+          <li><strong>Draft (Review in Admin) — Recommended:</strong> Saves finished products safely inside Shopify Admin where shoppers cannot see them until you publish or add final prices.</li>
+          <li><strong>Active (Publish Immediately):</strong> Publishes products straight to your active Shopify catalog as soon as they finish creating.</li>
+        </ul>
+
+        <h3>Global Brand Instructions vs. Batch AI Pitch (500 chars each)</h3>
+        <p>Both fields accept plain text up to <strong>500 characters</strong> (HTML tags are not permitted — Breezely builds clean formatting automatically):</p>
+        <div class="grid-2">
+          <div class="callout callout-good">
+            <div class="callout-title">✓ Good Instructions (Clear &amp; Fact-Checked)</div>
+            <ul>
+              <li><strong>Global Brand Instructions (Settings):</strong> <em>"Always describe leather accents as vegan PU leather. Never claim waterproof or organic unless printed on packaging."</em></li>
+              <li><strong>Batch AI Pitch (This Batch):</strong> <em>"Highlight breathable woven texture, festive gift box included, and cold gentle wash care."</em></li>
+            </ul>
+          </div>
+          <div class="callout callout-bad">
+            <div class="callout-title">✕ Avoid Unverified Claims or HTML</div>
+            <ul>
+              <li>Avoid telling AI to invent materials (*e.g.*, *"say everything is 100% pure silk"*) if some photos aren't silk.</li>
+              <li>Do not paste raw HTML snippets like <code>&lt;div&gt;</code> or <code>&lt;script&gt;</code> into instructions.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copy-card">
+          <div>
+            <div class="copy-label">Copyable Brand Guardrail Rule (Settings)</div>
+            <div class="copy-text">Keep copy concise with 3 scannable bullet points. Mention care instructions when appropriate. Never claim waterproof, solid gold, or 100% cotton unless clearly printed on a visible label.</div>
+          </div>
+          <button type="button" class="copy-btn" data-copy="Keep copy concise with 3 scannable bullet points. Mention care instructions when appropriate. Never claim waterproof, solid gold, or 100% cotton unless clearly printed on a visible label.">Copy</button>
+        </div>
+      </section>
+
+      <!-- SECTION 6 -->
+      <section id="step-6-workflows" class="doc-section">
+        <div class="section-eyebrow">Setup Screen · Section 6</div>
+        <h2>6. Choose Your Creation Flow</h2>
+        <p id="choosing-flow">Decide whether to preview and customize listings first, or send the entire batch straight into your Shopify store in the background.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Comparison</th><th>Review &amp; Customize (Preview Mode)</th><th>Instant Bulk Import (1-Click)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Best For</strong></td>
+                <td>Mixed collections, multi-angle products, or when you want to edit titles/HTML copy before creation.</td>
+                <td>Uniform shoots where 1 photo = 1 product and your Preset/Setup covers everything.</td>
+              </tr>
+              <tr>
+                <td><strong>Edit Before Saving?</strong></td>
+                <td>Yes — edit title, full HTML description, HS code override, status, or individual variant prices per card.</td>
+                <td>No manual preview — creates directly using your Setup rules (best paired with <strong>Draft</strong> status).</td>
+              </tr>
+              <tr>
+                <td><strong>Multiple Photos per Item</strong></td>
+                <td>Yes — click <strong>+ Add</strong> inside any staged card to attach up to <strong>10 photos</strong> per product (back view, tag, close-up).</td>
+                <td>1 photo creates 1 product.</td>
+              </tr>
+              <tr>
+                <td><strong>Safe to Close Tab?</strong></td>
+                <td>Once you click <em>Publish All to Shopify</em>, background publishing finishes even if you navigate away.</td>
+                <td>Yes — queued immediately in the background; track live progress in the Console or <em>Import History</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Allowances</strong></td>
+                <td>Daily preview cap is <strong>3× your monthly plan limit</strong> (resets daily). Loads 4 previews at a time; publishing all runs the rest automatically.</td>
+                <td>Up to <strong>2 batches</strong> can run simultaneously (each up to 50 items).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="shot">
+          <img src="./assets/staging-review.png" alt="Review and Customize staged products screen showing editable title, HTML description, extra photos, and pricing" />
+          <figcaption>Inside <strong>Review &amp; Customize</strong>: edit titles or descriptions, attach extra angle photos (+ Add), tweak single-item prices, or publish one item or all items at once.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <img src="./assets/batch-console.png" alt="Live Batch Activity Console and green Created Products banner" />
+          <figcaption>Finished batches show direct Shopify Admin links for every created product plus a real-time Activity Console log.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SETTINGS & CATEGORY TEMPLATES -->
+      <section id="settings" class="doc-section">
+        <div class="section-eyebrow">App Pages</div>
+        <h2>Settings, Brand Voice &amp; Category Presets</h2>
+        <p>Open <strong>Settings</strong> from the Shopify Admin left menu to configure store-wide defaults that automatically apply to every import.</p>
+
+        <figure class="shot">
+          <img src="./assets/settings-brand-voice.png" alt="Settings Brand Voice and Feature Enablement" />
+          <figcaption>Set your store's Default Brand Tone, Global Brand Instructions, and toggle optional AI-Generated Product Tags.</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>1. Brand Voice &amp; AI Guidelines:</strong> Your saved Default Brand Tone and Global Brand Instructions stay synced across every batch — ideal for store-wide compliance rules and consistent tone.</li>
+          <li><strong>2. Feature Enablement:</strong> Toggle <strong>AI-Generated Product Tags</strong> on if you want Breezely to suggest up to 10 descriptive tags per item alongside your fixed batch tags, or keep it off so only your own tags apply.</li>
+          <li><strong>3. Master Variant Library &amp; Category Presets:</strong> Maintain reusable variant chips (<em>XS–XXL, 50ml/100ml, Single/3-Pack</em>) and manage saved Category Presets.</li>
+        </ul>
+
+        <h3>Pre-fill a Category Preset from an Existing Shopify Product</h3>
+        <p>Already have a great product configured in Shopify? Open <strong>+ New Category</strong> (from Home or Settings) and click <strong>Import from existing product</strong> to automatically copy its Option Name, Variant Prices, Compare-at Prices, Cost Price, HS Code, and Tags into your reusable Category Preset in seconds.</p>
+
+        <figure class="shot">
+          <img src="./assets/category-modal.png" alt="Create Category Preset modal showing Pre-fill from existing product, Title Formula, Tags, and Variants" />
+          <figcaption>The Category Preset modal lets you customize every default or pre-fill from an existing product in your catalog.</figcaption>
+        </figure>
+      </section>
+
+      <!-- IMPORT HISTORY -->
+      <section id="history" class="doc-section">
+        <div class="section-eyebrow">App Pages</div>
+        <h2>Import History, Retries &amp; Bulk Delete</h2>
+        <p>Open <strong>Import History</strong> anytime to audit past batches, open created products in Shopify Admin, recover failed items, or clean up an unwanted test batch.</p>
+
+        <figure class="shot">
+          <img src="./assets/history-table.png" alt="Import History and Audit Log table showing batches and Retry buttons" />
+          <figcaption>Every bulk batch is logged with Created count, Failed count, Category/Formula used, and instant action buttons.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <img src="./assets/history-modal.png" alt="Batch Audit Details modal showing created items, Open in Admin links, and Delete Products from Shopify" />
+          <figcaption>Click <strong>View Items</strong> on any batch to inspect item-level outcomes, retry failed items (within 7 days), or delete products from Shopify.</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>Retry Failed Items (Safe Recovery):</strong> If a batch reports <em>Completed (with errors)</em>, clicking <strong>Retry</strong> re-queues <em>only</em> the failed items — completed Shopify products are never duplicated and never charged against your quota a second time. (Retry previews remain available for 7 days.)</li>
+          <li><strong>Delete Products from Shopify (Safety Guardrail):</strong> Inside <em>View Items</em>, click <strong>Delete Products from Shopify</strong> and type <code>DELETE PRODUCTS</code> to confirm permanent removal of that batch's products from your live store. If any single item fails to delete, Breezely preserves it so you can retry safely.</li>
+        </ul>
+      </section>
+
+      <!-- PLANS & QUOTAS -->
+      <section id="plans-quota" class="doc-section">
+        <div class="section-eyebrow">Billing &amp; Limits</div>
+        <h2>Plans &amp; Monthly Quota FAQ</h2>
+        <p>Breezely pricing is billed securely through Shopify alongside your normal Shopify invoice — no separate credit cards or external invoices.</p>
+
+        <figure class="shot">
+          <img src="./assets/settings-plans.png" alt="Subscription Plan and Monthly Usage card showing Free, Pro, and Scale plans" />
+          <figcaption>Monitor your monthly usage bar and switch between Free, Pro, and Scale anytime inside <strong>Settings</strong>.</figcaption>
+        </figure>
+
+        <table>
+          <thead>
+            <tr><th>Plan</th><th>Price</th><th>Monthly Limit</th><th>Daily Preview Cap</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Free</strong></td><td><code>$0 / month</code></td><td>Up to <strong>50 AI products/mo</strong></td><td>150 previews/day</td></tr>
+            <tr><td><strong>Pro</strong></td><td><code>$4.99 / month</code></td><td>Up to <strong>250 AI products/mo</strong></td><td>750 previews/day</td></tr>
+            <tr><td><strong>Scale</strong></td><td><code>$14.99 / month</code></td><td>Up to <strong>1,000 AI products/mo</strong></td><td>3,000 previews/day</td></tr>
+          </tbody>
+        </table>
+
+        <ul>
+          <li><strong>Calendar-Month Resets:</strong> Your monthly counter resets automatically on the <strong>1st of every calendar month</strong> (UTC).</li>
+          <li><strong>Upgrading Mid-Month:</strong> Your new higher monthly limit unlocks immediately while keeping track of products already created this month (e.g., if you created 45/50 on Free and upgrade to Pro, you immediately get 205 remaining products for that month).</li>
+          <li><strong>Reinstalling Breezely:</strong> Your saved Category Presets, Brand Rules, and monthly usage ledger remain intact so you pick up right where you left off.</li>
+        </ul>
+      </section>
+
+      <!-- INDUSTRY PLAYBOOKS -->
+      <section id="playbooks" class="doc-section">
+        <div class="section-eyebrow">Starter Templates</div>
+        <h2>Industry Playbooks (Ready to Copy)</h2>
+        <p>Pick your store niche below to copy tested Title Formulas, Tags, Option Names, HS Codes, and AI Instructions straight into Breezely:</p>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="apparel">Apparel &amp; Footwear</button>
+          <button type="button" class="tab-btn" data-tab="jewelry">Jewelry &amp; Accessories</button>
+          <button type="button" class="tab-btn" data-tab="decor">Home Decor</button>
+          <button type="button" class="tab-btn" data-tab="beauty">Beauty &amp; Skincare</button>
+          <button type="button" class="tab-btn" data-tab="ethnic">Ethnic Wear &amp; Sarees</button>
+        </div>
+
+        <div id="tab-apparel" class="playbook-panel active">
+          <ul>
+            <li><strong>Tone:</strong> Casual &amp; Friendly · <strong>Option Name:</strong> <code>Size</code> (e.g. <code>S, M, L, XL</code> or shoe sizes) · <strong>Sample HS Code:</strong> <code>6109.10</code> (tees) / <code>6404.11</code> (sneakers)</li>
+          </ul>
+          <div class="copy-card">
+            <div><div class="copy-label">Title Formula</div><div class="copy-text">{Style} {Color} {Product}</div></div>
+            <button type="button" class="copy-btn" data-copy="{Style} {Color} {Product}">Copy</button>
+          </div>
+          <div class="copy-card">
+            <div><div class="copy-label">AI Pitch / Brand Rule</div><div class="copy-text">Highlight silhouette, neckline, and everyday styling fit. Only state 100% cotton or organic if printed on a visible hangtag.</div></div>
+            <button type="button" class="copy-btn" data-copy="Highlight silhouette, neckline, and everyday styling fit. Only state 100% cotton or organic if printed on a visible hangtag.">Copy</button>
+          </div>
+        </div>
+
+        <div id="tab-jewelry" class="playbook-panel">
+          <ul>
+            <li><strong>Tone:</strong> Luxury &amp; Elegant · <strong>Option Name:</strong> <code>Ring Size</code> or <code>Finish</code> · <strong>Sample HS Code:</strong> <code>7113.19</code> / <code>7117.19</code></li>
+          </ul>
+          <div class="copy-card">
+            <div><div class="copy-label">Title Formula</div><div class="copy-text">{Finish} {Style} {Product}</div></div>
+            <button type="button" class="copy-btn" data-copy="{Finish} {Style} {Product}">Copy</button>
+          </div>
+          <div class="copy-card">
+            <div><div class="copy-label">AI Pitch / Brand Rule</div><div class="copy-text">Emphasize metallic tone, stone setting style, and gift-ready elegance. Say gold-tone or silver-tone unless 18k or 925 stamp is visible.</div></div>
+            <button type="button" class="copy-btn" data-copy="Emphasize metallic tone, stone setting style, and gift-ready elegance. Say gold-tone or silver-tone unless 18k or 925 stamp is visible.">Copy</button>
+          </div>
+        </div>
+
+        <div id="tab-decor" class="playbook-panel">
+          <ul>
+            <li><strong>Tone:</strong> Minimalist &amp; Modern · <strong>Option Name:</strong> <code>Size</code> or Single Variant · <strong>Sample HS Code:</strong> <code>6913.90</code> (ceramics)</li>
+          </ul>
+          <div class="copy-card">
+            <div><div class="copy-label">Title Formula</div><div class="copy-text">{Style} {Color} {Material} {Product}</div></div>
+            <button type="button" class="copy-btn" data-copy="{Style} {Color} {Material} {Product}">Copy</button>
+          </div>
+          <div class="copy-card">
+            <div><div class="copy-label">AI Pitch / Brand Rule</div><div class="copy-text">Focus on surface texture, matte/glossy finish, and room styling ideas (bookshelf, entryway, dining table centerpiece).</div></div>
+            <button type="button" class="copy-btn" data-copy="Focus on surface texture, matte/glossy finish, and room styling ideas (bookshelf, entryway, dining table centerpiece).">Copy</button>
+          </div>
+        </div>
+
+        <div id="tab-beauty" class="playbook-panel">
+          <ul>
+            <li><strong>Tone:</strong> Clinical &amp; Clean · <strong>Option Name:</strong> <code>Volume</code> (<code>30ml, 50ml</code>) · <strong>Sample HS Code:</strong> <code>3304.99</code></li>
+          </ul>
+          <div class="copy-card">
+            <div><div class="copy-label">Title Formula</div><div class="copy-text">{Brand} {Key Ingredient} {Product}</div></div>
+            <button type="button" class="copy-btn" data-copy="{Brand} {Key Ingredient} {Product}">Copy</button>
+          </div>
+          <div class="copy-card">
+            <div><div class="copy-label">AI Pitch / Brand Rule</div><div class="copy-text">Read visible bottle/label claims accurately. Do not make medical cure claims; focus on daily skincare routine benefits and gentle finish.</div></div>
+            <button type="button" class="copy-btn" data-copy="Read visible bottle/label claims accurately. Do not make medical cure claims; focus on daily skincare routine benefits and gentle finish.">Copy</button>
+          </div>
+        </div>
+
+        <div id="tab-ethnic" class="playbook-panel">
+          <ul>
+            <li><strong>Tone:</strong> Luxury &amp; Elegant · <strong>Option Name:</strong> Single Variant (or <code>Blouse Option</code>) · <strong>Sample HS Code:</strong> <code>5007.20</code> / <code>5208.39</code></li>
+          </ul>
+          <div class="copy-card">
+            <div><div class="copy-label">Title Formula</div><div class="copy-text">{Style} {Color} {Product} with {Border}</div></div>
+            <button type="button" class="copy-btn" data-copy="{Style} {Color} {Product} with {Border}">Copy</button>
+          </div>
+          <div class="copy-card">
+            <div><div class="copy-label">AI Pitch / Brand Rule</div><div class="copy-text">Highlight weave motif, border detailing, pallu grace, and festive/wedding drape. Mention unstitched blouse piece only if shown or intended.</div></div>
+            <button type="button" class="copy-btn" data-copy="Highlight weave motif, border detailing, pallu grace, and festive/wedding drape. Mention unstitched blouse piece only if shown or intended.">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TROUBLESHOOTING FAQ -->
+      <section id="faq" class="doc-section">
+        <div class="section-eyebrow">Help &amp; Answers</div>
+        <h2>Troubleshooting &amp; Common Questions</h2>
+
+        <details class="faq-item" open>
+          <summary>Why did a photo fail with an "invalid image content" or format error?</summary>
+          <p>Ensure the file is a valid <code>JPG</code>, <code>PNG</code>, <code>WEBP</code>, <code>GIF</code>, <code>AVIF</code>, or iPhone <code>HEIC</code> image under <strong>15 MB</strong> (not a corrupted download or a non-image document renamed to <code>.jpg</code>). If only 1–2 files fail in a large batch, your remaining valid products still finish cleanly.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why were products created at $0.00?</summary>
+          <p>If Selling Price is left empty (both on the Setup screen and inside the selected Category Preset), Breezely intentionally creates products at <code>$0.00</code> (ideally as <strong>Draft</strong>) so you can fill in final pricing inside Shopify Admin without accidental incorrect prices going live.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why did "Review &amp; Customize" pause or say my daily preview limit was reached?</summary>
+          <p>To prevent runaway usage, daily AI Previews are capped at <strong>3× your monthly product limit</strong> and reset every UTC midnight. You can still edit any already-analyzed cards, publish staged items, switch to <em>Instant Bulk Import</em>, or check back tomorrow.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why does the UI tell me another batch is still running?</summary>
+          <p>To keep bulk imports fast and reliable, Breezely allows up to <strong>2 active background batches at once</strong> per store. Once one finishes (usually under a minute or two), you can immediately start another.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I view section tips on mobile or Shopify Mobile App?</summary>
+          <p>On smaller screens, tap the <strong>ⓘ icon</strong> next to any section title to open a pop-up explanation for that exact step.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Need personal help or want a custom high-volume plan?</summary>
+          <p>Open <strong>Need Help?</strong> inside Breezely or email us anytime at <a href="mailto:breezelylabs@gmail.com">breezelylabs@gmail.com</a> (typical reply within 24 hours).</p>
+        </details>
+      </section>
+
+      <footer class="site-footer">
+        <strong>Breezely Labs</strong> &nbsp;·&nbsp;
+        <a href="https://breezelylabs.github.io/breezely-legal/">Legal &amp; Support</a> &nbsp;·&nbsp;
+        <a href="https://breezelylabs.github.io/breezely-legal/privacy/">Privacy Policy</a> &nbsp;·&nbsp;
+        <a href="https://breezelylabs.github.io/breezely-legal/terms/">Terms of Service</a> &nbsp;·&nbsp;
+        <a href="mailto:breezelylabs@gmail.com">breezelylabs@gmail.com</a>
+      </footer>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="Expanded screenshot preview" />
+  </div>
+
+  <script>
+    // Mobile sidebar drawer toggle
+    const mobileBtn = document.getElementById("mobileMenuBtn");
+    const sidebar = document.getElementById("sidebarNav");
+    mobileBtn?.addEventListener("click", () => {
+      sidebar?.classList.toggle("open");
+    });
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 920) sidebar?.classList.remove("open");
+      });
+    });
+
+    // Sidebar topic filter
+    const searchInput = document.getElementById("docSearch");
+    searchInput?.addEventListener("input", () => {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      document.querySelectorAll(".nav-link").forEach((el) => {
+        const match = !q || el.textContent.toLowerCase().includes(q);
+        el.style.display = match ? "block" : "none";
+      });
+    });
+
+    // Copy buttons
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy") || "";
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          const prev = btn.textContent;
+          btn.textContent = "Copied ✓";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = prev || "Copy";
+            btn.classList.remove("copied");
+          }, 1800);
+        } catch {
+          // Clipboard fallback ignored if blocked in preview context
+        }
+      });
+    });
+
+    // Industry playbook tabs
+    document.querySelectorAll(".tab-btn").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        const key = tabBtn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".playbook-panel").forEach((p) => p.classList.remove("active"));
+        tabBtn.classList.add("active");
+        document.getElementById("tab-" + key)?.classList.add("active");
+      });
+    });
+
+    // Screenshot zoom lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    document.querySelectorAll("figure.shot img").forEach((img) => {
+      img.addEventListener("click", () => {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = img.getAttribute("src") || "";
+        lightboxImg.alt = img.getAttribute("alt") || "Screenshot preview";
+        lightbox.classList.add("open");
+      });
+    });
+    lightbox?.addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lightbox?.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
