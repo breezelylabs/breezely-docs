@@ -692,7 +692,15 @@
 
         <ul>
           <li><strong>Length limit:</strong> Up to <strong>100 characters</strong> for the formula template (final Shopify titles can be up to 255 characters).</li>
-          <li><strong>Dynamic tokens:</strong> Wrap any visual trait in curly braces — common tokens like <code>{Color}</code>, <code>{Print}</code>, <code>{Pattern}</code>, <code>{Fabric}</code>, <code>{Style}</code>, or custom ones like <code>{Neckline}</code>, <code>{Sleeve Type}</code>, <code>{Finish}</code>, or <code>{Gemstone}</code>.</li>
+          <li><strong>Common token examples:</strong>
+            <ul>
+              <li><code>{Category}</code> — Product type or category (e.g., <em>Polo Shirt, Maxi Dress, Sneakers</em>)</li>
+              <li><code>{Color}</code> — Primary identified color (e.g., <em>Navy Blue, Emerald Green</em>)</li>
+              <li><code>{Pattern}</code> — Surface or fabric design (e.g., <em>Striped, Floral, Solid, Checked</em>)</li>
+              <li><code>{Fabric}</code> — Detected material (e.g., <em>100% Linen, Silk, Organic Cotton</em>)</li>
+            </ul>
+          </li>
+          <li><strong>Custom tokens:</strong> Wrap any visual trait in curly braces — such as <code>{Print}</code>, <code>{Style}</code>, <code>{Material}</code>, <code>{Neckline}</code>, <code>{Sleeve Type}</code>, <code>{Finish}</code>, or <code>{Gemstone}</code>.</li>
           <li><strong>Smart fallback:</strong> If a token isn't visible in a particular photo, Breezely omits messy trailing separators rather than printing broken dashes or raw <code>{Token}</code> brackets.</li>
         </ul>
 
@@ -700,9 +708,9 @@
           <div class="callout callout-good">
             <div class="callout-title">✓ Strong Title Formulas</div>
             <ul>
-              <li><code>{Style} {Color} {Product}</code> → <em>Athletic Red Knit Sneakers</em></li>
-              <li><code>Signature Collection - {Color} {Material} {Product}</code></li>
-              <li><code>{Product} in {Color} ({Fabric})</code></li>
+              <li><code>{Style} {Color} {Category}</code> → <em>Athletic Red Knit Sneakers</em></li>
+              <li><code>Signature Collection - {Color} {Pattern} {Category}</code> → <em>Signature Collection - Navy Blue Striped Polo Shirt</em></li>
+              <li><code>{Category} in {Color} ({Fabric})</code> → <em>Maxi Dress in Emerald Green (100% Linen)</em></li>
             </ul>
           </div>
           <div class="callout callout-bad">
