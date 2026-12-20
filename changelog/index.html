@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Changelog — Breezely: AI Bulk Products</title>
+  <meta name="description" content="Release notes and product updates for Breezely: AI Bulk Products on the Shopify App Store." />
+  <style>
+    :root {
+      --bg-light: #f8fafc;
+      --bg-dark: #0b1120;
+      --surface-light: #ffffff;
+      --surface-dark: #111827;
+      --surface-soft-light: #f1f5f9;
+      --surface-soft-dark: #1e293b;
+      --text-light: #0f172a;
+      --text-dark: #f1f5f9;
+      --muted-light: #475569;
+      --muted-dark: #94a3b8;
+      --accent-light: #0f766e;
+      --accent-dark: #2dd4bf;
+      --accent-soft-light: #f0fdfa;
+      --accent-soft-dark: #042f2e;
+      --accent-border-light: #99f6e4;
+      --accent-border-dark: #115e59;
+      --border-light: #e2e8f0;
+      --border-dark: #334155;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-soft: var(--surface-soft-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --accent-soft: var(--accent-soft-light);
+      --accent-border: var(--accent-border-light);
+      --border: var(--border-light);
+      --radius: 12px;
+
+      color-scheme: light dark;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-soft: var(--surface-soft-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+        --accent-soft: var(--accent-soft-dark);
+        --accent-border: var(--accent-border-dark);
+        --border: var(--border-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-soft: light-dark(var(--surface-soft-light), var(--surface-soft-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --accent-border: light-dark(var(--accent-border-light), var(--accent-border-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .topbar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-inline-size: 960px;
+      margin-inline: auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-mark {
+      inline-size: 30px;
+      block-size: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .topbar-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+
+    .topbar-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .topbar-links a:hover,
+    .topbar-links a:focus-visible {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    main {
+      max-inline-size: 960px;
+      margin-inline: auto;
+      padding: 36px 20px 72px;
+    }
+
+    .hero {
+      margin-block-end: 32px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-inline-size: 60ch;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 24px;
+    }
+
+    article.release {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .release-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-block-end: 10px;
+    }
+
+    .release-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    article.release h2 {
+      margin: 0 0 12px;
+      font-size: 1.28rem;
+      line-height: 1.3;
+    }
+
+    article.release ul {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 0.1em 0.35em;
+      border-radius: 5px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 24px 20px;
+      border-block-start: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark">B</span>
+        <span>Breezely Docs</span>
+      </a>
+      <nav class="topbar-links" aria-label="Documentation links">
+        <a href="../">User Guide</a>
+        <a href="./" aria-current="page">Changelog</a>
+        <a href="https://apps.shopify.com/breezely" target="_blank" rel="noopener">Shopify App Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Breezely Changelog</h1>
+      <p>Product updates, new workflow features, and improvements for <strong>Breezely: AI Bulk Products</strong>.</p>
+    </div>
+
+    <div class="timeline">
+      <article class="release">
+        <div class="release-meta">
+          <span class="tag">New Features</span>
+          <time class="release-date" datetime="2026-12-20">December 2026</time>
+        </div>
+        <h2>Atomic Sequential Barcodes &amp; Sales Channel Control</h2>
+        <ul>
+          <li><strong>Atomic Sequential Barcode Generator:</strong> Automatically assign unique, collision-free, incrementing barcodes with customizable alphanumeric prefixes (e.g., <code>BZ100001</code>) to every created variant for POS and inventory scanning.</li>
+          <li><strong>Sales Channel Publishing Control:</strong> Configure in Settings whether newly created products publish to all store channels or only the specific sales channels you select (Online Store, POS, etc.).</li>
+          <li><strong>Automatic Handle Collision Recovery:</strong> Prevents duplicate product handle failures during bulk imports by automatically appending a clean numeric suffix when a handle already exists.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="release-meta">
+          <span class="tag">Workflow &amp; Support</span>
+          <time class="release-date" datetime="2026-12-08">Early December 2026</time>
+        </div>
+        <h2>Product Template Prefill, Batch Rollback &amp; In-App Support</h2>
+        <ul>
+          <li><strong>1-Click Product Template Prefill:</strong> Pick any existing product in your store to prefill variants, selling prices, compare-at prices, cost per item, inventory counts, tags, and HS tariff codes.</li>
+          <li><strong>Batch Retry &amp; One-Click Deletion:</strong> Track background batch progress in Import History, retry failed items, or delete products from a batch directly.</li>
+          <li><strong>In-App Support Modal:</strong> Contact the Breezely team directly from Shopify Admin for store-specific customizations and setup help.</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="release-meta">
+          <span class="tag">Launch</span>
+          <time class="release-date" datetime="2026-11-18">November 2026</time>
+        </div>
+        <h2>Breezely: AI Bulk Products Initial Release</h2>
+        <ul>
+          <li><strong>Bulk Photo-to-Product Vision AI:</strong> Upload up to 50 raw product photos (<code>JPEG</code>, <code>PNG</code>, <code>WEBP</code>, <code>AVIF</code>, <code>HEIC</code>) and generate SEO titles, HTML descriptions, tags, variants, pricing, and HS codes.</li>
+          <li><strong>Dynamic Title Formulas &amp; Presets:</strong> Define reusable category presets, brand voice tones, and visual attribute tokens like <code>{Color}</code>, <code>{Pattern}</code>, <code>{Fabric}</code>, <code>{Print}</code>, and <code>{Style}</code>.</li>
+          <li><strong>Two Workflows:</strong> Choose between 1-click <em>Instant Bulk Import</em> and <em>Side-by-Side AI Review</em> before publishing.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    Breezely Labs &bull; <a href="../">Back to User Guide</a> &bull; <a href="mailto:breezelylabs@gmail.com">breezelylabs@gmail.com</a>
+  </footer>
+</body>
+</html>
